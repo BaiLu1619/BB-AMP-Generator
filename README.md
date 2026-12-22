@@ -26,9 +26,11 @@ BB-AMP-Generator 是一套用于生成天然肽和修饰肽的方法。本仓库
 - RDKit
 - ESM-2，用于天然肽生成和性质模型
 
-在仓库根目录安装依赖：
+在仓库根目录创建虚拟环境并安装依赖：
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
@@ -41,6 +43,8 @@ CUDA GPU 可选。演示可以在 CPU 上运行。
 ```sh
 git clone https://github.com/BaiLu1619/BB-AMP-Generator.git
 cd BB-AMP-Generator
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/download_weights.py
 bash scripts/serve.sh

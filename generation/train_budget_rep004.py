@@ -1,8 +1,4 @@
-"""Same-budget REP-004 AE control on the graph experiment ID set.
-
-Trains MonotonicModifiedPeptideAutoencoder with matching seed / steps / batch
-size so architecture comparisons are not confounded by data scale alone.
-"""
+"""Train the retained REP-004 representation model."""
 from __future__ import annotations
 
 import argparse
@@ -129,8 +125,8 @@ def main():
     parser.add_argument("--val", type=int, default=96)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=0.003)
-    parser.add_argument("--token-dim", type=int, default=48, help="48≈graph width; 128=original REP-004")
-    parser.add_argument("--match-report", type=Path, default=None, help="reuse IDs from a graph run report.json")
+    parser.add_argument("--token-dim", type=int, default=48, help="128=original REP-004")
+    parser.add_argument("--match-report", type=Path, default=None, help="reuse IDs from a previous report.json")
     args = parser.parse_args()
 
     device = resolve_device(args.device)

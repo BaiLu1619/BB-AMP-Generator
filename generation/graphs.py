@@ -1,4 +1,4 @@
-"""Template heavy-atom graphs. No inference of unannotated crosslinks or 3D chirality."""
+"""Peptide records and chemical connection templates."""
 from dataclasses import dataclass
 from pathlib import Path
 from collections import Counter

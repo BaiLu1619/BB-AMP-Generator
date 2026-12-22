@@ -9,8 +9,7 @@
     "val": 96,
     "batch_size": 64,
     "lr": 0.001,
-    "token_dim": 128,
-    "match_report": "runs/graph_ae_seed19/report.json"
+    "token_dim": 128
   },
   "ids": {
     "source_train": [
