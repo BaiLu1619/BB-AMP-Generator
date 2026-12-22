@@ -1,0 +1,134 @@
+{
+  "models_on_disk": {
+    "mic_predictor": false,
+    "hc50_predictor": false,
+    "solubility_predictor": false,
+    "note": "BB_AMP checkpoints are structure reconstruction models. No MIC, HC50 or solubility predictor was found."
+  },
+  "qmap": {
+    "entries": 18033,
+    "mic_species_rows": 62729,
+    "mic_peptides": 13761,
+    "hc50_peptides": 2797,
+    "joint_mic_hc50": 2524,
+    "unique_structure_mic": 3803,
+    "unique_structure_joint": 1081,
+    "unique_structure_joint_standard_len_1_64": 1057,
+    "labeled_peptides": 14034,
+    "top_mic_species": [
+      [
+        "Escherichia coli",
+        11059
+      ],
+      [
+        "Staphylococcus aureus",
+        10252
+      ],
+      [
+        "Pseudomonas aeruginosa",
+        7502
+      ],
+      [
+        "Bacillus subtilis",
+        3398
+      ],
+      [
+        "Klebsiella pneumoniae",
+        3045
+      ],
+      [
+        "Staphylococcus epidermidis",
+        2718
+      ],
+      [
+        "Acinetobacter baumannii",
+        2399
+      ],
+      [
+        "Enterococcus faecalis",
+        2124
+      ]
+    ],
+    "author_splits": {
+      "0": {
+        "entries": 3650,
+        "mic": 2642,
+        "hc50": 536,
+        "both": 497
+      },
+      "1": {
+        "entries": 3607,
+        "mic": 2782,
+        "hc50": 610,
+        "both": 560
+      },
+      "2": {
+        "entries": 3606,
+        "mic": 2782,
+        "hc50": 369,
+        "both": 329
+      },
+      "3": {
+        "entries": 3653,
+        "mic": 2721,
+        "hc50": 583,
+        "both": 541
+      },
+      "4": {
+        "entries": 3606,
+        "mic": 2713,
+        "hc50": 487,
+        "both": 424
+      }
+    },
+    "author_split_rows": 18122,
+    "author_split_unique_ids": 10577,
+    "author_split_ids_in_multiple_tests": 5732,
+    "entries_absent_from_author_tests": 7456,
+    "author_splits_are_overlapping_test_sets": true
+  },
+  "generator_overlap": {
+    "target_modified": {
+      "records": 9633,
+      "dbaasp_id_in_qmap": 7951,
+      "sequence_in_qmap": 8360,
+      "id_with_mic": 6702,
+      "id_with_hc50": 1696,
+      "id_with_both": 1539,
+      "unique_structure_with_both": 838
+    },
+    "source_natural": {
+      "records": 1380,
+      "dbaasp_id_in_qmap": 0,
+      "sequence_in_qmap": 1074,
+      "id_with_mic": 0,
+      "id_with_hc50": 0,
+      "id_with_both": 0,
+      "unique_structure_with_both": 0
+    }
+  },
+  "solubility": {
+    "pepland_rows": 1511,
+    "peptidebert_rows": 18453,
+    "qmap_sequence_overlap": 14,
+    "joint_mic_hc50_sequence_overlap": 0,
+    "label_meaning": "binary soluble/insoluble, not a concentration"
+  },
+  "hemolysis_cytotoxicity": {
+    "dramp_numeric_hemolysis_candidates": 147,
+    "dramp_entries": 12784,
+    "training_ready_assay_rows": 0
+  },
+  "camsol_ptm": {
+    "catalog_rows": 37,
+    "note": "32 designs, three parent peptides, not an AMP training set"
+  },
+  "limits": [
+    "QMAP MIC and HC50 are aggregates, not assay rows.",
+    "A peptide with several SMILES variants cannot receive one structure label.",
+    "Solubility tables are classification snapshots and overlap each other.",
+    "DRAMP numeric hemolysis candidates were not checked against papers.",
+    "No property predictor is trained in this collection.",
+    "QMAP author splits are five overlapping test sets, not a train/validation/test partition."
+  ]
+}

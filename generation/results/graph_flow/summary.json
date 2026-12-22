@@ -1,0 +1,65 @@
+{
+  "seed17": {
+    "cfm": {
+      "action": 0.17986753582954407,
+      "mmd2": 0.2795517146587372,
+      "condition_exact": 0.5710659898477157,
+      "template_accept": 0.9961928934010152,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb": {
+      "action": 0.12843412160873413,
+      "mmd2": 0.24472935497760773,
+      "condition_exact": 0.5964467005076142,
+      "template_accept": 0.9860406091370558,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb_action_drop": 0.051433414220809937,
+    "bb_match_drop": -0.025380710659898442,
+    "bb_accept_drop": 0.010152284263959421
+  },
+  "seed18": {
+    "cfm": {
+      "action": 0.19006367027759552,
+      "mmd2": 0.29225674271583557,
+      "condition_exact": 0.5824873096446701,
+      "template_accept": 0.9796954314720813,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb": {
+      "action": 0.11541470140218735,
+      "mmd2": 0.26054543256759644,
+      "condition_exact": 0.5977157360406091,
+      "template_accept": 0.9860406091370558,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb_action_drop": 0.07464896887540817,
+    "bb_match_drop": -0.015228426395939021,
+    "bb_accept_drop": -0.006345177664974555
+  },
+  "seed19": {
+    "cfm": {
+      "action": 0.1803305596113205,
+      "mmd2": 0.29867199063301086,
+      "condition_exact": 0.6065989847715736,
+      "template_accept": 0.9885786802030457,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb": {
+      "action": 0.1254475712776184,
+      "mmd2": 0.2596895694732666,
+      "condition_exact": 0.5723350253807107,
+      "template_accept": 0.983502538071066,
+      "groups": 11,
+      "singleton_groups": 1
+    },
+    "bb_action_drop": 0.05488298833370209,
+    "bb_match_drop": 0.03426395939086291,
+    "bb_accept_drop": 0.005076142131979711
+  }
+}

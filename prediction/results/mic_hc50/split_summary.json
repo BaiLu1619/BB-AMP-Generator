@@ -1,0 +1,42 @@
+{
+  "ecoli_mic": {
+    "counts": {
+      "train": 6999,
+      "test": 1500,
+      "val": 1501,
+      "generation_test_holdout": 601
+    },
+    "n_clusters": {
+      "train": 320,
+      "test": 661,
+      "val": 639
+    },
+    "cluster_overlap": 0,
+    "modifications": {
+      "amidated": 5303,
+      "acetylated": 381,
+      "has_d": 868
+    },
+    "reassigned_before_training": true
+  },
+  "hc50": {
+    "counts": {
+      "val": 378,
+      "train": 1778,
+      "test": 378,
+      "generation_test_holdout": 150
+    },
+    "n_clusters": {
+      "val": 122,
+      "train": 159,
+      "test": 131
+    },
+    "cluster_overlap": 0,
+    "modifications": {
+      "amidated": 1674,
+      "acetylated": 52,
+      "has_d": 228
+    },
+    "reassigned_before_training": true
+  }
+}

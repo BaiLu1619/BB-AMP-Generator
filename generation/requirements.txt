@@ -1,0 +1,15 @@
+# Recommended environment on this host:
+#   /home/pengshiyu/.conda/envs/peptune/bin/python
+#
+# Verified stack (2026-12-17):
+#   Python 3.10, PyTorch 2.6.0+cu124, RDKit 2026.03.3, NumPy
+#
+# Core
+torch>=2.1
+numpy>=1.24
+
+# Chemical validation (optional but required for chem_validate.py)
+rdkit>=2023.9.1
+
+# Already vendored via relative imports; no torch-geometric required.
+# The hierarchical encoder uses a custom message-passing block.

@@ -1,0 +1,144 @@
+{
+  "experiment_id": "REP-004",
+  "checkpoint": "model_versions/06_common_modifications_monotonic/checkpoints/rep004_best.pt",
+  "test_samples": 2119,
+  "latent_shape": [
+    64,
+    16
+  ],
+  "length_parameterization": "repeated_scalar_logit_monotonic",
+  "perturbation": [
+    {
+      "sigma": 0.0,
+      "samples": 2119,
+      "aa_position_accuracy": 0.9997727079012416,
+      "length_exact_rate": 1.0,
+      "sequence_exact_rate": 0.9976403964134025,
+      "modification_vector_exact_rate": 0.9995280792826805,
+      "whole_peptide_reconstruction": 0.9952807928268051,
+      "chemical_validity": 1.0,
+      "monotonic_prefix_rate": 1.0,
+      "projection_rate": 0.0,
+      "decoded_change_rate_vs_sigma0": 0.0
+    },
+    {
+      "sigma": 0.01,
+      "samples": 2119,
+      "aa_position_accuracy": 0.9997442963888968,
+      "length_exact_rate": 1.0,
+      "sequence_exact_rate": 0.997168475696083,
+      "modification_vector_exact_rate": 0.9995280792826805,
+      "whole_peptide_reconstruction": 0.9948088721094857,
+      "chemical_validity": 1.0,
+      "monotonic_prefix_rate": 1.0,
+      "projection_rate": 0.0,
+      "decoded_change_rate_vs_sigma0": 0.00047192071731949034
+    },
+    {
+      "sigma": 0.05,
+      "samples": 2119,
+      "aa_position_accuracy": 0.9997727079012416,
+      "length_exact_rate": 1.0,
+      "sequence_exact_rate": 0.9976403964134025,
+      "modification_vector_exact_rate": 0.9995280792826805,
+      "whole_peptide_reconstruction": 0.9952807928268051,
+      "chemical_validity": 1.0,
+      "monotonic_prefix_rate": 1.0,
+      "projection_rate": 0.0,
+      "decoded_change_rate_vs_sigma0": 0.0
+    },
+    {
+      "sigma": 0.1,
+      "samples": 2119,
+      "aa_position_accuracy": 0.9996022388271728,
+      "length_exact_rate": 0.9957527135441245,
+      "sequence_exact_rate": 0.9915054270882492,
+      "modification_vector_exact_rate": 0.9952807928268051,
+      "whole_peptide_reconstruction": 0.9891458235016517,
+      "chemical_validity": 0.9995280792826805,
+      "monotonic_prefix_rate": 1.0,
+      "projection_rate": 0.0,
+      "decoded_change_rate_vs_sigma0": 0.008494572911750826
+    },
+    {
+      "sigma": 0.2,
+      "samples": 2119,
+      "aa_position_accuracy": 0.9987783049691735,
+      "length_exact_rate": 0.9211892402076451,
+      "sequence_exact_rate": 0.9075035394053799,
+      "modification_vector_exact_rate": 0.9207173194903256,
+      "whole_peptide_reconstruction": 0.9051439358187825,
+      "chemical_validity": 0.999056158565361,
+      "monotonic_prefix_rate": 1.0,
+      "projection_rate": 0.0,
+      "decoded_change_rate_vs_sigma0": 0.09296838131193959
+    }
+  ],
+  "arbitrary_latent_mask_test": {
+    "samples": 4096,
+    "monotonic_prefix_rate": 1.0,
+    "projection_rate": 0.0
+  },
+  "clean_residue_modification_accuracy": {
+    "AMINOBUTYRIC_ACID": {
+      "sites": 10,
+      "accuracy": 1.0
+    },
+    "AMINOISOBUTYRIC_ACID": {
+      "sites": 11,
+      "accuracy": 1.0
+    },
+    "BETA_ALANINE": {
+      "sites": 6,
+      "accuracy": 0.8333333333333334
+    },
+    "DIAMINOBUTYRIC_ACID": {
+      "sites": 28,
+      "accuracy": 1.0
+    },
+    "DIAMINOPROPIONIC_ACID": {
+      "sites": 15,
+      "accuracy": 1.0
+    },
+    "D_ISOMER": {
+      "sites": 715,
+      "accuracy": 1.0
+    },
+    "HYDROXYLATION": {
+      "sites": 28,
+      "accuracy": 1.0
+    },
+    "NORLEUCINE": {
+      "sites": 20,
+      "accuracy": 1.0
+    },
+    "N_METHYL": {
+      "sites": 11,
+      "accuracy": 1.0
+    },
+    "ORNITHINE": {
+      "sites": 65,
+      "accuracy": 1.0
+    },
+    "OXIDATION": {
+      "sites": 13,
+      "accuracy": 1.0
+    },
+    "PHOSPHORYLATION": {
+      "sites": 1,
+      "accuracy": 1.0
+    }
+  },
+  "success_criteria": {
+    "clean_aa_accuracy_ge_0_998": true,
+    "clean_mod_macro_f1_ge_0_985": true,
+    "clean_stereo_accuracy_ge_0_995": true,
+    "clean_terminals_ge_0_995": true,
+    "clean_whole_ge_0_98": true,
+    "arbitrary_mask_prefix_eq_1": true,
+    "projection_rate_eq_0": true,
+    "sigma_010_validity_ge_0_99": true,
+    "sigma_010_whole_ge_0_97": true
+  },
+  "passed": true
+}

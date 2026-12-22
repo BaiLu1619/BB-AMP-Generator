@@ -1,0 +1,86 @@
+{
+  "sources": {
+    "qmap": "DBAASP v3 aggregates redistributed by QMAP. Species-level MIC and mammal HC50, not assay rows.",
+    "dramp": "DRAMP 5.0 Figshare annotations. Numeric candidates were not verified against papers."
+  },
+  "units": {
+    "mic": "uM",
+    "hc50": "uM",
+    "strain_filled": 0,
+    "assay_conditions_filled": 0,
+    "erythrocyte_source_filled": 0
+  },
+  "properties": [
+    {
+      "name": "MIC",
+      "records": 13761,
+      "species_rows": 62729,
+      "unit": "uM",
+      "paired_with_hc50": 2524,
+      "assay_ready": false
+    },
+    {
+      "name": "HC50",
+      "records": 2797,
+      "unit": "uM",
+      "paired_with_mic": 2524,
+      "assay_ready": false
+    },
+    {
+      "name": "Hemolysis",
+      "records": {
+        "raw_annotation_requires_review": 9613,
+        "not_reported_in_release": 3024,
+        "quoted_numeric_candidate_not_verified": 147
+      },
+      "quoted_numeric_candidates": {
+        "MHC": 14,
+        "HC50": 47,
+        "EC50": 28,
+        "IC50": 58
+      },
+      "assay_ready": false
+    },
+    {
+      "name": "Cytotoxicity",
+      "records": {
+        "not_reported_in_release": 8067,
+        "raw_annotation_requires_review": 4717
+      },
+      "assay_ready": false
+    },
+    {
+      "name": "Stability",
+      "records": null,
+      "note": "no verified stability table in the inspected releases"
+    },
+    {
+      "name": "Solubility",
+      "records": null,
+      "note": "no paired solubility table beside MIC and HC50"
+    }
+  ],
+  "modifications": {
+    "qmap_entries": 18033,
+    "qmap_any_terminal_or_bond": 11203,
+    "qmap_n_terminus": 818,
+    "qmap_c_terminus": 8099,
+    "qmap_bonds": 3372,
+    "joint_mic_hc50": 2524,
+    "joint_any_terminal_or_bond": 1906
+  },
+  "joint": {
+    "qmap_entries": 18033,
+    "mic_and_hc50": 2524,
+    "mic_entries": 13761,
+    "hc50_entries": 2797,
+    "dramp_training_ready_assay_rows": 0,
+    "homology_isolation": "not recomputed for these property tables",
+    "independent_test_set": "not defined; QMAP values are aggregates, DRAMP assay rows are unconfirmed"
+  },
+  "anomalies": {
+    "mic_consensus_outside_min_max": 1142,
+    "hc50_consensus_outside_min_max": 12,
+    "mic_min_exceeds_max": 30
+  }
+}

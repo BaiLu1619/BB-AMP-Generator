@@ -1,0 +1,75 @@
+{
+  "experiment_id": "REP-003",
+  "status": "data_and_latent_interface_ready_not_ot_trained",
+  "source_definition": "natural-v1 unique natural AMP sequences, represented as unmodified L-amino-acid peptides",
+  "target_definition": "unique structured peptides from common-v2 containing at least one supported residue, stereochemical or terminal modification",
+  "m1_checkpoint": "model_versions/05_common_modifications_v2_final/checkpoints/aligned16_denoising_selected.pt",
+  "latent_shape_per_peptide": [
+    64,
+    16
+  ],
+  "flattened_latent_dimension": 1024,
+  "source_samples": 1380,
+  "target_raw_records": 11015,
+  "target_unique_structures": 9633,
+  "target_exact_duplicate_records_removed": 1382,
+  "source_split_counts": {
+    "train": 1107,
+    "val": 142,
+    "test": 131
+  },
+  "target_split_counts": {
+    "train": 7729,
+    "val": 859,
+    "test": 1045
+  },
+  "condition_dimension": 21,
+  "modification_peptide_counts": {
+    "AMINOBUTYRIC_ACID": 13,
+    "AMINOISOBUTYRIC_ACID": 72,
+    "BETA_ALANINE": 61,
+    "C_TERM_AMIDATION": 9082,
+    "DIAMINOBUTYRIC_ACID": 69,
+    "DIAMINOPROPIONIC_ACID": 28,
+    "D_ISOMER": 1227,
+    "HYDROXYLATION": 34,
+    "NORLEUCINE": 76,
+    "N_METHYL": 81,
+    "N_TERM_ACETYLATION": 881,
+    "N_TERM_DECANOYLATION": 112,
+    "N_TERM_DODECANOYLATION": 152,
+    "N_TERM_HEXANOYLATION": 39,
+    "N_TERM_MYRISTOYLATION": 141,
+    "N_TERM_OCTANOYLATION": 118,
+    "N_TERM_PALMITOYLATION": 202,
+    "N_TERM_STEAROYLATION": 60,
+    "ORNITHINE": 200,
+    "OXIDATION": 24,
+    "PHOSPHORYLATION": 9
+  },
+  "residue_modification_site_counts": {
+    "AMINOBUTYRIC_ACID": 56,
+    "AMINOISOBUTYRIC_ACID": 136,
+    "BETA_ALANINE": 89,
+    "DIAMINOBUTYRIC_ACID": 225,
+    "DIAMINOPROPIONIC_ACID": 101,
+    "D_ISOMER": 8266,
+    "HYDROXYLATION": 52,
+    "NORLEUCINE": 199,
+    "N_METHYL": 174,
+    "ORNITHINE": 609,
+    "OXIDATION": 27,
+    "PHOSPHORYLATION": 12
+  },
+  "source_latent_range": [
+    -0.9999989867210388,
+    0.9999837279319763
+  ],
+  "target_latent_range": [
+    -1.0,
+    1.0
+  ],
+  "padding_is_zero_by_encoder_design": true,
+  "cluster_overlap_across_splits": 0,
+  "known_interface_risk": "M1 decodes length with a global 65-class head rather than the natural-project monotonic scalar; modified OT training must first verify off-manifold length stability and must not claim projection-free occupancy."
+}

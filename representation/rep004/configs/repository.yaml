@@ -1,0 +1,11 @@
+experiment_id: REP-004
+stage: REP
+data_version: common_v2
+data_file: data/peptides/with_split.jsonl
+vocab_directory: data/peptides/vocab
+checkpoint: model_versions/06_common_modifications_monotonic/checkpoints/rep004_best.pt
+training_report: model_versions/06_common_modifications_monotonic/reports/rep004_training.json
+evaluation_report: model_versions/06_common_modifications_monotonic/reports/rep004_evaluation.json
+random_seed: 20260911
+latent_shape: [64, 16]
+length_parameterization: repeated_scalar_logit_monotonic

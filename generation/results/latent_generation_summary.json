@@ -1,0 +1,86 @@
+{
+  "vae": {
+    "interpolation": {
+      "pairs": 100,
+      "midpoint_valid": 0.9966666666666667,
+      "identity_0_to_025": 0.9056916310675155,
+      "endpoint_identity": 0.998
+    },
+    "noise_0_05": {
+      "scale": 0.029096502065658572,
+      "aa_identity": 0.9917339536927043,
+      "exact": 0.8654822335025381
+    },
+    "noise_0_25": {
+      "scale": 0.14548251032829285,
+      "aa_identity": 0.9183505159183292,
+      "exact": 0.22461928934010153
+    },
+    "prior_distance": {
+      "within": 7.221307277679443,
+      "prior": 33.22746658325195,
+      "ratio": 4.601308822631836
+    },
+    "continuous": true,
+    "prior_near_data": false
+  },
+  "ae": {
+    "interpolation": {
+      "pairs": 100,
+      "midpoint_valid": 0.9933333333333334,
+      "identity_0_to_025": 0.9062798663616332,
+      "endpoint_identity": 1.0
+    },
+    "noise_0_05": {
+      "scale": 0.10743335485458375,
+      "aa_identity": 0.938796481274613,
+      "exact": 0.3236040609137056
+    },
+    "noise_0_25": {
+      "scale": 0.5371667742729187,
+      "aa_identity": 0.7109215794257894,
+      "exact": 0.06345177664974619
+    },
+    "prior_distance": {
+      "within": 17.540077209472656,
+      "prior": 45.605979919433594,
+      "ratio": 2.6001014709472656
+    },
+    "continuous": true,
+    "prior_near_data": true
+  },
+  "rep004": {
+    "interpolation": {
+      "pairs": 100,
+      "midpoint_valid": 0.9933333333333333,
+      "identity_0_to_025": 0.8844283943042783,
+      "endpoint_identity": 1.0
+    },
+    "noise_0_05": {
+      "scale": 0.023484086990356447,
+      "aa_identity": 0.9957473568105611,
+      "exact": 0.9390862944162437
+    },
+    "noise_0_25": {
+      "scale": 0.11742043495178223,
+      "aa_identity": 0.8675717116496704,
+      "exact": 0.2817258883248731
+    },
+    "prior_distance": {
+      "within": 3.6378703117370605,
+      "prior": 31.93747901916504,
+      "ratio": 8.779169082641602
+    },
+    "continuous": true,
+    "prior_near_data": false
+  },
+  "gate": {
+    "use_space_for_cfm": true,
+    "prior_is_data_manifold": false,
+    "thresholds": {
+      "mid_valid": 0.8,
+      "near_identity": 0.5,
+      "prior_ratio": 3.0
+    }
+  }
+}

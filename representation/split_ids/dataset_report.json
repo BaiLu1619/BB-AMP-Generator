@@ -1,0 +1,44 @@
+{
+  "experiment_id": "OT-012",
+  "condition_names": [
+    "C_TERM_AMIDATION",
+    "D_ISOMER",
+    "N_TERM_ACETYLATION",
+    "N_TERM_LIPIDATION"
+  ],
+  "splits": {
+    "train": {
+      "core7_target": 7521,
+      "core4_target": 7301,
+      "excluded_low_evidence_conditions": 220,
+      "condition_counts": {
+        "C_TERM_AMIDATION": 7012,
+        "D_ISOMER": 922,
+        "N_TERM_ACETYLATION": 693,
+        "N_TERM_LIPIDATION": 620
+      }
+    },
+    "val": {
+      "core7_target": 822,
+      "core4_target": 789,
+      "excluded_low_evidence_conditions": 33,
+      "condition_counts": {
+        "C_TERM_AMIDATION": 747,
+        "D_ISOMER": 105,
+        "N_TERM_ACETYLATION": 58,
+        "N_TERM_LIPIDATION": 37
+      }
+    },
+    "test": {
+      "core7_target": 991,
+      "core4_target": 961,
+      "excluded_low_evidence_conditions": 30,
+      "condition_counts": {
+        "C_TERM_AMIDATION": 903,
+        "D_ISOMER": 126,
+        "N_TERM_ACETYLATION": 81,
+        "N_TERM_LIPIDATION": 60
+      }
+    }
+  }
+}

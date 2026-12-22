@@ -1,0 +1,17 @@
+{
+  "method": "rep004_cfm_endpoint_bb",
+  "encoder": "models/encoder.pt",
+  "flow": "models/flow.pt",
+  "flow_seed": 18,
+  "eval_steps": 32,
+  "reconstruction_official": 0.9953,
+  "condition_exact": 0.8532,
+  "template_accept": 0.9810,
+  "path_action": 0.1827,
+  "cfm_condition_exact": 0.8109,
+  "cfm_template_accept": 0.9937,
+  "endpoint_condition_exact": 0.8549,
+  "endpoint_template_accept": 0.9886,
+  "bb_in_main_method": true,
+  "note": "展示使用 REP-004 编码、终点分布项与路径动作项。"
+}

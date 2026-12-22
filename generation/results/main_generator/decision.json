@@ -1,0 +1,9 @@
+{
+  "bb_in_main_method": true,
+  "comparison": "bb_minus_endpoint",
+  "match_drop_max": 0.02,
+  "accept_drop_max": 0.02,
+  "bb_weight": 0.2,
+  "encoder": "encoder_seed18",
+  "generation_source": "empirical_encoding"
+}

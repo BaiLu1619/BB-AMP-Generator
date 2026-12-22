@@ -1,0 +1,157 @@
+{
+  "protocol": {
+    "selection": "validation only",
+    "mic_hc50_test_used": false,
+    "seed": 17,
+    "sequence_vector": "AAC-20 + length/charge/GRAVY/hydrophobic moment/Boman/aliphatic/aromatic",
+    "plm": "frozen ESM-2 8M mean pool + same family head",
+    "hemolysis_label": "HC50 train/val, hemolytic if HC50 < 100 uM (log10 < 2)",
+    "cytotoxicity_label": "BioToxiPept toxin vs non-toxin",
+    "solubility_filter": "standard AA, length 5-64, drop conflicting labels",
+    "stability_filter": "PEPlife2 unmodified linear L peptides, median log10 half-life seconds"
+  },
+  "solubility_conflicts": 21,
+  "tasks": {
+    "antimicrobial": {
+      "task": "classification",
+      "family": "xgboost",
+      "n_train": 19242,
+      "n_val": 6405,
+      "pos_train": 0.49610227627065795,
+      "pos_val": 0.5024199843871975,
+      "candidates": {
+        "xgboost": {
+          "n": 6405,
+          "accuracy": 0.9675253708040593,
+          "auroc": 0.9942888712554478
+        },
+        "plm": {
+          "n": 6405,
+          "accuracy": 0.9737704918032787,
+          "auroc": 0.9962390912585174
+        }
+      },
+      "selected": "plm",
+      "selected_metrics": {
+        "n": 6405,
+        "accuracy": 0.9737704918032787,
+        "auroc": 0.9962390912585174
+      },
+      "weight": "antimicrobial_plm.pkl"
+    },
+    "hemolysis": {
+      "task": "classification",
+      "family": "xgboost",
+      "n_train": 1778,
+      "n_val": 378,
+      "pos_train": 0.4628796400449944,
+      "pos_val": 0.4470899470899471,
+      "candidates": {
+        "xgboost": {
+          "n": 378,
+          "accuracy": 0.6322751322751323,
+          "auroc": 0.6472211998527788
+        },
+        "plm": {
+          "n": 378,
+          "accuracy": 0.656084656084656,
+          "auroc": 0.6799212932816172
+        }
+      },
+      "selected": "plm",
+      "selected_metrics": {
+        "n": 378,
+        "accuracy": 0.656084656084656,
+        "auroc": 0.6799212932816172
+      },
+      "weight": "hemolysis_plm.pkl"
+    },
+    "cytotoxicity": {
+      "task": "classification",
+      "family": "xgboost",
+      "n_train": 2318,
+      "n_val": 773,
+      "pos_train": 0.5125107851596203,
+      "pos_val": 0.47347994825355755,
+      "candidates": {
+        "xgboost": {
+          "n": 773,
+          "accuracy": 0.9133247089262613,
+          "auroc": 0.9596138612532056
+        },
+        "plm": {
+          "n": 773,
+          "accuracy": 0.9172056921086675,
+          "auroc": 0.9628630120433399
+        }
+      },
+      "selected": "plm",
+      "selected_metrics": {
+        "n": 773,
+        "accuracy": 0.9172056921086675,
+        "auroc": 0.9628630120433399
+      },
+      "weight": "cytotoxicity_plm.pkl"
+    },
+    "solubility": {
+      "task": "classification",
+      "family": "rf",
+      "n_train": 494,
+      "n_val": 124,
+      "pos_train": 0.7773279352226721,
+      "pos_val": 0.782258064516129,
+      "candidates": {
+        "rf": {
+          "n": 124,
+          "accuracy": 0.8306451612903226,
+          "auroc": 0.7957235586101565
+        },
+        "plm": {
+          "n": 124,
+          "accuracy": 0.8064516129032258,
+          "auroc": 0.8873615883925162
+        }
+      },
+      "selected": "plm",
+      "selected_metrics": {
+        "n": 124,
+        "accuracy": 0.8064516129032258,
+        "auroc": 0.8873615883925162
+      },
+      "weight": "solubility_plm.pkl"
+    },
+    "stability": {
+      "task": "regression",
+      "family": "rf",
+      "target": "log10_half_life_seconds",
+      "n_train": 199,
+      "n_val": 50,
+      "candidates": {
+        "rf": {
+          "n": 50,
+          "mae": 0.47586105943104523,
+          "spearman": 0.6962159055280768
+        },
+        "plm": {
+          "n": 50,
+          "mae": 0.4539040966865899,
+          "spearman": 0.7183058018270778
+        }
+      },
+      "selected": "plm",
+      "selected_metrics": {
+        "n": 50,
+        "mae": 0.4539040966865899,
+        "spearman": 0.7183058018270778
+      },
+      "weight": "stability_plm.pkl"
+    }
+  },
+  "display": {
+    "mic": "sequence_finetune",
+    "mic_val_spearman": 0.5653678863031986,
+    "hc50": "sequence_finetune",
+    "hc50_val_spearman": 0.45480744919257415,
+    "note": "MIC/HC50 keep the better sequence-vector models from the locked validation comparison."
+  }
+}

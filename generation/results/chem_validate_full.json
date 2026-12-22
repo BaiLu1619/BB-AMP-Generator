@@ -1,0 +1,257 @@
+{
+  "rdkit": true,
+  "sanitize": {
+    "fail": 5975,
+    "ok": 4413
+  },
+  "sanitize_relaxed": {
+    "ok": 10388
+  },
+  "natural_atom_count": {
+    "ok": 1380
+  },
+  "failures": [
+    {
+      "id": "NAT_000001",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 99 100 101 102 103",
+      "relaxed_reason": null,
+      "heavy_atoms": 263,
+      "bonds": 272,
+      "residues": 33
+    },
+    {
+      "id": "NAT_000002",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 133 134 135 136 137",
+      "relaxed_reason": null,
+      "heavy_atoms": 313,
+      "bonds": 315,
+      "residues": 43
+    },
+    {
+      "id": "NAT_000003",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 224 225 226 227 228",
+      "relaxed_reason": null,
+      "heavy_atoms": 301,
+      "bonds": 304,
+      "residues": 39
+    },
+    {
+      "id": "NAT_000004",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 25 26 27 28 29 30 31 32 33",
+      "relaxed_reason": null,
+      "heavy_atoms": 127,
+      "bonds": 135,
+      "residues": 14
+    },
+    {
+      "id": "NAT_000005",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 25 26 27 28 29 30 31 32 33",
+      "relaxed_reason": null,
+      "heavy_atoms": 128,
+      "bonds": 135,
+      "residues": 14
+    },
+    {
+      "id": "NAT_000007",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 22 23 24 25 26",
+      "relaxed_reason": null,
+      "heavy_atoms": 205,
+      "bonds": 211,
+      "residues": 25
+    },
+    {
+      "id": "NAT_000008",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 111 112 113 114 115",
+      "relaxed_reason": null,
+      "heavy_atoms": 384,
+      "bonds": 395,
+      "residues": 51
+    },
+    {
+      "id": "NAT_000009",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 10 11 12 13 14 15 16 17 18",
+      "relaxed_reason": null,
+      "heavy_atoms": 75,
+      "bonds": 77,
+      "residues": 9
+    },
+    {
+      "id": "NAT_000015",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 96 97 98 99 100",
+      "relaxed_reason": null,
+      "heavy_atoms": 193,
+      "bonds": 195,
+      "residues": 25
+    },
+    {
+      "id": "NAT_000017",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 126 127 128 129 130 131 132 133 134",
+      "relaxed_reason": null,
+      "heavy_atoms": 187,
+      "bonds": 193,
+      "residues": 21
+    },
+    {
+      "id": "NAT_000018",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 31 32 33 34 35 36 37 38 39",
+      "relaxed_reason": null,
+      "heavy_atoms": 207,
+      "bonds": 214,
+      "residues": 25
+    },
+    {
+      "id": "NAT_000019",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 27 28 29 30 31",
+      "relaxed_reason": null,
+      "heavy_atoms": 165,
+      "bonds": 170,
+      "residues": 20
+    },
+    {
+      "id": "NAT_000022",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 24 25 26 27 28",
+      "relaxed_reason": null,
+      "heavy_atoms": 172,
+      "bonds": 177,
+      "residues": 21
+    },
+    {
+      "id": "NAT_000023",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 86 87 88 89 90 91 92 93 94",
+      "relaxed_reason": null,
+      "heavy_atoms": 382,
+      "bonds": 388,
+      "residues": 48
+    },
+    {
+      "id": "NAT_000030",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 53 54 55 56 57",
+      "relaxed_reason": null,
+      "heavy_atoms": 145,
+      "bonds": 148,
+      "residues": 20
+    },
+    {
+      "id": "NAT_000031",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 16 17 18 19 20 21 22 23 24",
+      "relaxed_reason": null,
+      "heavy_atoms": 74,
+      "bonds": 77,
+      "residues": 8
+    },
+    {
+      "id": "NAT_000032",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 28 29 30 31 32",
+      "relaxed_reason": null,
+      "heavy_atoms": 140,
+      "bonds": 144,
+      "residues": 15
+    },
+    {
+      "id": "NAT_000034",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 138 139 140 141 142",
+      "relaxed_reason": null,
+      "heavy_atoms": 202,
+      "bonds": 206,
+      "residues": 27
+    },
+    {
+      "id": "NAT_000035",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 140 141 142 143 144",
+      "relaxed_reason": null,
+      "heavy_atoms": 204,
+      "bonds": 208,
+      "residues": 27
+    },
+    {
+      "id": "NAT_000036",
+      "split": "source_test",
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 140 141 142 143 144",
+      "relaxed_reason": null,
+      "heavy_atoms": 204,
+      "bonds": 208,
+      "residues": 27
+    }
+  ],
+  "examples": {
+    "Ac_K_DTrp_R_NH2": {
+      "ok": false,
+      "relaxed_ok": true,
+      "reason": "Can't kekulize mol.  Unkekulized atoms: 17 18 19 20 21 22 23 24 25",
+      "relaxed_reason": null,
+      "heavy_atoms": 38,
+      "bonds": 39,
+      "residues": 3
+    },
+    "natural_AAA": {
+      "ok": true,
+      "template_heavy": 16,
+      "rdkit_heavy": 16,
+      "delta": 0,
+      "sanitize_ok": true,
+      "relaxed_ok": true,
+      "reason": null
+    }
+  },
+  "checked": 10388,
+  "note": "Strict RDKit SanitizeMol often fails on aromatic side-chain templates (kekulization). Atom-count agreement with MolFromSequence is the primary natural-peptide check; relaxed sanitize skips kekulization."
+}

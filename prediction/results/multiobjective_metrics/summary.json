@@ -1,0 +1,154 @@
+{
+  "distributions": [
+    {
+      "name": "Q1",
+      "mass": [
+        0.1,
+        0.8,
+        0.1
+      ],
+      "hypervolume": 0.6899999999999998,
+      "gd": 0.0,
+      "igd": 0.0,
+      "joint_success": 0.8,
+      "entropy": 0.639031859650177,
+      "coverage": 1.0,
+      "w1_to_q1": 0.0,
+      "w2_to_uniform": 0.48304589153964805,
+      "w2_to_q1": 0.0,
+      "mmd_to_q1": 0.0
+    },
+    {
+      "name": "Q2",
+      "mass": [
+        0.2,
+        0.6,
+        0.2
+      ],
+      "hypervolume": 0.6899999999999998,
+      "gd": 0.0,
+      "igd": 0.0,
+      "joint_success": 0.6,
+      "entropy": 0.9502705392332347,
+      "coverage": 1.0,
+      "w1_to_q1": 0.1414213562373096,
+      "w2_to_uniform": 0.36514837167011077,
+      "w2_to_q1": 0.31622776601683805,
+      "mmd_to_q1": 0.005053526177716483
+    },
+    {
+      "name": "Q3",
+      "mass": [
+        0.333333,
+        0.333333,
+        0.333333
+      ],
+      "hypervolume": 0.6899999999999998,
+      "gd": 0.0,
+      "igd": 0.0,
+      "joint_success": 0.3333333333333333,
+      "entropy": 1.0986122886681096,
+      "coverage": 1.0,
+      "w1_to_q1": 0.32998316455372223,
+      "w2_to_uniform": 0.0,
+      "w2_to_q1": 0.48304589153964805,
+      "mmd_to_q1": 0.02751364252312305
+    },
+    {
+      "name": "Q4",
+      "mass": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "hypervolume": 0.6899999999999998,
+      "gd": 0.0,
+      "igd": 0.0,
+      "joint_success": 0.2,
+      "entropy": 1.0549201679861442,
+      "coverage": 1.0,
+      "w1_to_q1": 0.42426406871192857,
+      "w2_to_uniform": 0.2581988897471611,
+      "w2_to_q1": 0.5477225575051662,
+      "mmd_to_q1": 0.0454817355994479
+    },
+    {
+      "name": "Q5",
+      "mass": [
+        0.45,
+        0.1,
+        0.45
+      ],
+      "hypervolume": 0.6899999999999998,
+      "gd": 0.0,
+      "igd": 0.0,
+      "joint_success": 0.1,
+      "entropy": 0.9489154358953991,
+      "coverage": 1.0,
+      "w1_to_q1": 0.49497474683058335,
+      "w2_to_uniform": 0.34156502553198664,
+      "w2_to_q1": 0.5916079783099617,
+      "mmd_to_q1": 0.06190569567702653
+    }
+  ],
+  "sinkhorn": {
+    "exact_squared_cost": 0.35,
+    "entropic_squared_cost_eps_0_05": 0.35000000011778026,
+    "entropic_squared_cost_eps_0_5": 0.36372528425348033,
+    "w2_q1_q5": 0.5916079783099617
+  },
+  "reverse": {
+    "description": "All mass on B versus all mass on a nearby infeasible point.",
+    "w2": 0.10999999999999999,
+    "joint_left": 1.0,
+    "joint_right": 0.0
+  },
+  "ranking": {
+    "by_joint_success": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "by_w2_to_uniform": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q2",
+      "Q1"
+    ],
+    "by_w2_to_q1": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "by_hypervolume": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ]
+  },
+  "checks": {
+    "hv_constant": true,
+    "gd_igd_zero": true,
+    "joint_success": [
+      0.8,
+      0.6,
+      0.333333,
+      0.2,
+      0.1
+    ],
+    "w1_q1_q5": 0.49497474683058335,
+    "w1_q1_q5_target": 0.4949747468305833,
+    "w2_q1_q5": 0.5916079783099617,
+    "w2_q1_q5_target": 0.5916079783099616,
+    "sinkhorn_small_eps_close": true,
+    "sinkhorn_large_eps_differs": true,
+    "ranking_depends_on_reference": true
+  }
+}

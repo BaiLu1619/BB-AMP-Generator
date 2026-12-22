@@ -1,0 +1,35 @@
+{
+  "rdkit": true,
+  "sanitize": {
+    "ok": 10388
+  },
+  "sanitize_relaxed": {
+    "ok": 10388
+  },
+  "natural_atom_count": {
+    "ok": 1380
+  },
+  "failures": [],
+  "examples": {
+    "Ac_K_DTrp_R_NH2": {
+      "ok": true,
+      "relaxed_ok": true,
+      "reason": null,
+      "relaxed_reason": null,
+      "heavy_atoms": 38,
+      "bonds": 39,
+      "residues": 3
+    },
+    "natural_AAA": {
+      "ok": true,
+      "template_heavy": 16,
+      "rdkit_heavy": 16,
+      "delta": 0,
+      "sanitize_ok": true,
+      "relaxed_ok": true,
+      "reason": null
+    }
+  },
+  "checked": 10388,
+  "note": "Strict RDKit SanitizeMol often fails on aromatic side-chain templates (kekulization). Atom-count agreement with MolFromSequence is the primary natural-peptide check; relaxed sanitize skips kekulization."
+}

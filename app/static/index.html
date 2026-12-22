@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BB-AMP-Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1e1b4b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #f8fafc;
+      --card: #ffffff;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --ok: #047857;
+      --bad: #b91c1c;
+      --warn: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+    .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .sub { margin: 8px 0 0; color: var(--muted); max-width: 760px; line-height: 1.55; }
+    nav.tabs { display: flex; gap: 6px; margin-top: 18px; flex-wrap: wrap; }
+    nav.tabs button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.tabs button.active { background: var(--accent-soft); color: var(--accent); border-color: #c7d2fe; }
+    main.wrap { padding-top: 18px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .split { display: grid; grid-template-columns: 400px 1fr; gap: 16px; align-items: start; }
+    .pair-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metrics { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .metrics.show { display: grid; }
+    .metric { background: var(--accent-soft); border: 1px solid #c7d2fe; border-radius: 12px; padding: 12px; }
+    .metric b { display: block; font-size: 20px; letter-spacing: -0.03em; }
+    .metric span { color: var(--muted); font-size: 12px; }
+    .hidden { display: none; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; color: #334155; font-size: 13px; font-weight: 600; }
+    select, input, textarea, button.primary, button.ghost {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      background: white;
+      color: var(--ink);
+    }
+    textarea { min-height: 92px; resize: vertical; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .actions { display: flex; gap: 8px; }
+    button.primary { background: var(--accent); color: white; border-color: var(--accent); cursor: pointer; font-weight: 600; }
+    button.ghost { background: white; cursor: pointer; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+    .status { min-height: 22px; margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:last-child, th:last-child, td:nth-child(3), th:nth-child(3) { white-space: nowrap; }
+    .props-wrap { overflow-x: auto; }
+    table.props { table-layout: auto; }
+    table.props th, table.props td { vertical-align: middle; padding: 7px 10px; }
+    table.props td:first-child, table.props th:first-child,
+    table.props td:nth-child(3), table.props th:nth-child(3),
+    table.props td:nth-child(4), table.props th:nth-child(4) { white-space: nowrap; }
+    table.props td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr.pick { cursor: pointer; }
+    tr.pick.selected, tr.pick:hover { background: var(--accent-soft); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .structure { overflow: auto; background: #fafafa; border-radius: 10px; min-height: 120px; }
+    .structure svg { max-width: 100%; height: auto; }
+    .doc h3 { margin: 16px 0 6px; font-size: 15px; }
+    .doc p, .doc li { color: #334155; line-height: 1.6; }
+    .doc ol, .doc ul { margin: 8px 0 0; padding-left: 20px; }
+    .doc a { color: var(--accent); }
+    .stack { display: grid; gap: 16px; }
+    .lead { margin: 0 0 14px; color: #334155; line-height: 1.6; }
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .pipe-step {
+      background: var(--accent-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pipe-step b { display: block; font-size: 14px; margin-bottom: 6px; }
+    .pipe-step span { color: #4338ca; font-size: 13px; line-height: 1.5; }
+    .pipe-arrow { display: grid; place-items: center; color: var(--accent); font-weight: 700; }
+    .mod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .mod {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .mod h3 { margin: 0 0 8px; font-size: 14px; }
+    .mod p { margin: 0; color: #334155; font-size: 13px; line-height: 1.55; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .steps i {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .kv { display: grid; grid-template-columns: 132px 1fr; gap: 8px 12px; font-size: 13px; }
+    .kv dt { color: var(--muted); font-weight: 600; }
+    .kv dd { margin: 0; color: #334155; line-height: 1.5; }
+    .task-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .task-switch button {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+    }
+    .task-switch button.active {
+      border-color: #c7d2fe;
+      background: var(--accent-soft);
+    }
+    .task-switch b { display: block; font-size: 13px; }
+    .task-switch span { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 3px; line-height: 1.45; }
+    .follow-mod { display: none; margin: 4px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .follow-mod.show { display: block; }
+    .follow-mod h3 { margin: 0 0 10px; font-size: 14px; }
+    @media (max-width: 900px) {
+      .split, .mod-grid, .pair, .guide-grid, .kv, .pair-fields, .metrics, .task-switch { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr; }
+      .pipe-arrow { transform: rotate(90deg); height: 18px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Modified peptide generation</p>
+      <h1>BB-AMP-Generator</h1>
+      <p class="sub">BB-AMP-Generator 可以从噪声生成天然肽，也可以把天然肽按指定修饰运到修饰肽。网页用于设定生成任务和修饰条件、生成序列、校验重建结果，并查看性质预测与二维结构。</p>
+      <nav class="tabs" aria-label="功能">
+        <button class="active" data-tab="generate">生成</button>
+        <button data-tab="evaluate">校验</button>
+        <button data-tab="models">模型</button>
+        <button data-tab="docs">说明</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="generate" class="panel active">
+      <div class="split">
+        <div class="card">
+          <h2>输入</h2>
+          <div class="task-switch" role="tablist" aria-label="生成任务">
+            <button type="button" class="active" data-task="natural">
+              <b>生成天然肽</b>
+              <span>从噪声得到天然肽。生成后可勾选结果，再继续修饰。</span>
+            </button>
+            <button type="button" data-task="modified">
+              <b>生成修饰肽</b>
+              <span>从头生成，或输入天然肽序列后按条件修饰。</span>
+            </button>
+          </div>
+          <div id="natural-fields">
+            <div class="pair-fields">
+              <label>长度
+                <input id="length" type="number" min="5" max="30" placeholder="留空则自动">
+              </label>
+              <label>条数 <input id="count" type="number" min="1" max="16" value="4"></label>
+            </div>
+            <div class="follow-mod" id="follow-mod">
+              <h3>继续修饰选中的天然肽</h3>
+              <label>示例
+                <select id="follow-example">
+                  <option value="amide" selected>C 端酰胺化</option>
+                  <option value="amide-d">C 端酰胺化 + D 残基</option>
+                  <option value="acetyl">N 端乙酰化</option>
+                </select>
+              </label>
+              <label>C 端酰胺化
+                <select id="follow-c"><option value="1" selected>是</option><option value="0">否</option></select>
+              </label>
+              <label>含 D 型残基
+                <select id="follow-d"><option value="0" selected>否</option><option value="1">是</option></select>
+              </label>
+              <label>N 端修饰
+                <select id="follow-n">
+                  <option value="NONE">无</option>
+                  <option value="ACETYLATION">乙酰化</option>
+                  <option value="HEXANOYLATION">己酰化</option>
+                  <option value="OCTANOYLATION">辛酰化</option>
+                  <option value="DECANOYLATION">癸酰化</option>
+                  <option value="DODECANOYLATION">月桂酰化</option>
+                  <option value="MYRISTOYLATION">肉豆蔻酰化</option>
+                  <option value="PALMITOYLATION">棕榈酰化</option>
+                  <option value="STEAROYLATION">硬脂酰化</option>
+                </select>
+              </label>
+              <div class="actions">
+                <button class="primary" id="mod-selected" type="button">修饰选中的天然肽</button>
+              </div>
+              <p class="hint">勾选右侧天然肽并设定修饰条件后，再生成对应的修饰肽。乙酰化和长链酰化不能同时指定。</p>
+            </div>
+          </div>
+          <div id="modified-fields" class="hidden">
+            <label>修饰肽来源
+              <select id="modified-source">
+                <option value="scratch" selected>从头生成</option>
+                <option value="input">输入天然肽序列</option>
+              </select>
+            </label>
+            <div id="scratch-fields">
+              <div class="pair-fields">
+                <label>长度
+                  <input id="sync-length" type="number" min="5" max="30" placeholder="留空则自动">
+                </label>
+                <label>条数 <input id="sync-count" type="number" min="1" max="16" value="4"></label>
+              </div>
+            </div>
+            <div id="input-fields" class="hidden">
+              <label id="seq-wrap">天然肽序列
+                <textarea id="source-seq" placeholder="每行一条，例如 GIGKFLHSAKKFGKAFVGEIMNS"></textarea>
+              </label>
+              <label>每条生成条数 <input id="input-count" type="number" min="1" max="16" value="1"></label>
+            </div>
+          </div>
+          <div id="modify-fields" class="hidden">
+            <label>示例
+              <select id="gen-example">
+                <option value="amide" selected>C 端酰胺化</option>
+                <option value="amide-d">C 端酰胺化 + D 残基</option>
+                <option value="acetyl">N 端乙酰化</option>
+              </select>
+            </label>
+            <label>C 端酰胺化
+              <select id="c-amidation"><option value="1" selected>是</option><option value="0">否</option></select>
+            </label>
+            <label>含 D 型残基
+              <select id="has-d"><option value="0" selected>否</option><option value="1">是</option></select>
+            </label>
+            <label>N 端修饰
+              <select id="n-term">
+                <option value="NONE">无</option>
+                <option value="ACETYLATION">乙酰化</option>
+                <option value="HEXANOYLATION">己酰化</option>
+                <option value="OCTANOYLATION">辛酰化</option>
+                <option value="DECANOYLATION">癸酰化</option>
+                <option value="DODECANOYLATION">月桂酰化</option>
+                <option value="MYRISTOYLATION">肉豆蔻酰化</option>
+                <option value="PALMITOYLATION">棕榈酰化</option>
+                <option value="STEAROYLATION">硬脂酰化</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="gen-clear" type="button">清空</button>
+            <button class="primary" id="gen-run" type="button">生成天然肽</button>
+          </div>
+          <p class="hint" id="task-hint">从噪声生成天然肽时可指定长度 5 到 30。生成后可勾选结果继续修饰。</p>
+        </div>
+        <div>
+          <p class="status" id="gen-status"></p>
+          <div class="metrics" id="gen-quality"></div>
+          <div class="card">
+            <h2>结果</h2>
+            <div style="overflow-x:auto">
+              <table>
+                <thead id="gen-head">
+                  <tr><th>选择</th><th>天然肽</th><th>模板</th><th>RDKit</th></tr>
+                </thead>
+                <tbody id="gen-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="split" style="margin-top:16px; grid-template-columns: 1fr;">
+            <div class="card">
+              <h2>选中肽的性质</h2>
+              <div class="props-wrap">
+                <table class="props">
+                  <thead><tr><th>性质</th><th>数值</th><th>单位</th><th>状态</th></tr></thead>
+                  <tbody id="gen-props"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h2>二维结构</h2>
+              <div class="structure" id="gen-svg"><p class="hint">生成后点击表格中的一行。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluate" class="panel">
+      <div class="split">
+        <div class="card">
+          <h2>输入</h2>
+          <label>示例
+            <select id="eval-example">
+              <option value="kwr">Ac–K–D-Trp–R–NH2</option>
+              <option value="aaa">AAA</option>
+            </select>
+          </label>
+          <label>序列
+            <textarea id="eval-seq">KWR</textarea>
+          </label>
+          <label>D 位点，从 0 开始，逗号分隔
+            <input id="eval-d" value="1">
+          </label>
+          <label>N 端
+            <select id="eval-n">
+              <option value="NONE">无</option>
+              <option value="ACETYLATION" selected>乙酰化</option>
+              <option value="OCTANOYLATION">辛酰化</option>
+              <option value="PALMITOYLATION">棕榈酰化</option>
+            </select>
+          </label>
+          <label>C 端酰胺化
+            <select id="eval-c"><option value="1" selected>是</option><option value="0">否</option></select>
+          </label>
+          <div class="actions">
+            <button class="primary" id="eval-run" type="button">校验并重建</button>
+          </div>
+          <p class="hint">先按肽记录编码，再解码。完全一致只说明五通道标签被读回。随后给出性质预测和二维结构。</p>
+        </div>
+        <div>
+          <p class="status" id="eval-status"></p>
+          <div class="split" style="grid-template-columns: 1fr;">
+            <div class="card">
+              <h2>性质</h2>
+              <div class="props-wrap">
+                <table class="props">
+                  <thead><tr><th>性质</th><th>数值</th><th>单位</th><th>状态</th></tr></thead>
+                  <tbody id="eval-props"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h2>二维结构</h2>
+              <div class="structure" id="eval-svg"><p class="hint">提交后显示 RDKit 结构。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="panel">
+      <div class="stack">
+        <div class="card">
+          <h2>从噪声到天然肽</h2>
+          <p class="lead">天然肽生成从随机噪声出发。条件流匹配把噪声运到肽序列的连续表示，再解码成标准氨基酸序列。这些序列可以继续作为修饰肽生成的来源。</p>
+          <div class="pipeline">
+            <div class="pipe-step"><b>1 噪声</b><span>按目标长度抽取随机潜变量。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>2 条件流匹配</b><span>把噪声运到天然肽的序列表示。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>3 序列解码</b><span>读回标准氨基酸天然肽。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>4 可选修饰</b><span>把生成的天然肽送入修饰肽通路。</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>从天然肽到修饰肽</h2>
+          <p class="lead">生成在连续潜空间里完成。编码器写出天然肽表示，速度场按修饰条件把它运到修饰肽表示，解码器再读回完整肽记录。</p>
+          <div class="pipeline">
+            <div class="pipe-step"><b>1 天然肽</b><span>序列、构型和端基进入编码器。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>2 REP-004</b><span>写成连续潜变量，保留修饰信息。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>3 条件运输</b><span>按修饰条件积分速度场，并用终点项和路径项约束。</span></div>
+            <div class="pipe-arrow" aria-hidden="true">→</div>
+            <div class="pipe-step"><b>4 解码</b><span>还原肽记录，再给出二维结构和性质分数。</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>模块</h2>
+          <div class="mod-grid">
+            <div class="mod"><h3>天然肽生成</h3><p>从噪声生成标准氨基酸天然肽。长度不超过 30。生成结果可以继续做酰胺化、D 残基或端基修饰。</p></div>
+            <div class="mod"><h3>REP-004 编码器</h3><p>把氨基酸序列、残基构型、N 端修饰、C 端酰胺化和长度写成连续潜变量。天然肽和修饰肽共用这一表示。</p></div>
+            <div class="mod"><h3>修饰条件</h3><p>条件记录四件事：是否 C 端酰胺化、是否含 D 型残基、是否 N 端乙酰化、是否 N 端长链酰化。</p></div>
+            <div class="mod"><h3>条件流匹配</h3><p>速度场学习从天然肽编码到修饰肽编码的连续运输。生成时从经验编码出发，按条件积分。</p></div>
+            <div class="mod"><h3>终点分布项</h3><p>约束生成终点的整体分布，使一批修饰肽编码靠近训练时的终点分布。</p></div>
+            <div class="mod"><h3>Benamou–Brenier 路径项</h3><p>约束运输路径的动作，使编码移动保持在较短、较平滑的路径上。</p></div>
+            <div class="mod"><h3>解码与性质</h3><p>解码器读回序列、构型和端基。随后检查模板连接和二维结构，并预测抗菌活性、溶血性、细胞毒性、溶解性、稳定性、MIC 和 HC50。</p></div>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="card">
+            <h2>生成通路</h2>
+            <p class="lead">可以生成天然肽，也可以生成修饰肽。生成修饰肽时，可以从头生成，也可以输入天然肽序列后再按条件修饰。</p>
+          </div>
+          <div class="card">
+            <h2>校验通路</h2>
+            <p class="lead">完整肽记录先编码再解码。读回的序列、构型和端基用于核对重建是否一致。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="panel">
+      <div class="stack">
+        <div class="card">
+          <h2>怎么用</h2>
+          <ol class="steps">
+            <li><i>1</i><div><b>选择任务</b><p class="lead">先选生成天然肽或生成修饰肽。生成修饰肽时，再选从头生成或输入天然肽序列。</p></div></li>
+            <li><i>2</i><div><b>查看结果</b><p class="lead">天然肽结果可勾选后继续修饰。修饰肽结果展示来源、生成序列和条件匹配。</p></div></li>
+            <li><i>3</i><div><b>校验</b><p class="lead">输入序列、D 位点、N 端和 C 端，核对编码后再解码是否读回原记录。</p></div></li>
+          </ol>
+        </div>
+        <div class="guide-grid">
+          <div class="card">
+            <h2>输入约定</h2>
+            <dl class="kv">
+              <dt>序列</dt><dd>标准氨基酸 ACDEFGHIKLMNPQRSTVWY。输入天然肽长度 1 到 64。从噪声生成时可指定长度 5 到 30，留空则按训练长度分布取样。</dd>
+              <dt>D 位点</dt><dd>从 0 开始，逗号分隔。甘氨酸不能标成 D 型。</dd>
+              <dt>N 端</dt><dd>可选无修饰、乙酰化或一种长链酰化。乙酰化和长链酰化不能同时指定。</dd>
+              <dt>C 端</dt><dd>可选酰胺化或保持游离羧基。</dd>
+              <dt>条数</dt><dd>一次最多 16 条。输入天然肽序列后，每条来源肽可生成 1 到 16 条修饰肽。</dd>
+              <dt>长度</dt><dd>只用于从噪声生成天然肽。填写后，本批天然肽都按该长度生成。</dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h2>如何读结果</h2>
+            <dl class="kv">
+              <dt>天然肽质量</dt><dd>生成天然肽时给出本批有效性、唯一性、新颖性和多样性。这些只说明生成是否正常，不是抗菌活性。</dd>
+              <dt>条件匹配</dt><dd>生成肽的酰胺化、D 残基和 N 端类型是否与设定一致。</dd>
+              <dt>模板 / RDKit</dt><dd>模板合法表示化学连接模板可建立。RDKit 通过表示结构可通过 sanitize。</dd>
+              <dt>分类分数</dt><dd>抗菌活性、溶血性、细胞毒性、溶解性给出概率和类别，阈值 0.5。</dd>
+              <dt>稳定性</dt><dd>预测半衰期，单位小时，数值越高表示预测更稳定。</dd>
+              <dt>MIC / HC50</dt><dd>单位为 log10 μM。MIC 越低表示预测抑制浓度越低；HC50 越高表示预测溶血浓度越高。</dd>
+              <dt>分数性质</dt><dd>这些是模型分数，不是实测活性或毒性。</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="card">
+          <h2>其他页面</h2>
+          <dl class="kv">
+            <dt>模型</dt><dd>查看编码器、条件、流匹配、终点项、路径项和解码模块。</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const examples = {
+      amide: { c: "1", d: "0", n: "NONE" },
+      "amide-d": { c: "1", d: "1", n: "NONE" },
+      acetyl: { c: "0", d: "0", n: "ACETYLATION" }
+    };
+    const taskCopy = {
+      natural: { button: "生成天然肽", hint: "从噪声生成天然肽时可指定长度 5 到 30。生成后可勾选结果继续修饰。" },
+      modified: { button: "生成修饰肽", hint: "从头生成时先得到天然肽再按条件修饰。也可以输入天然肽序列后直接修饰。乙酰化和长链酰化不能同时指定。" }
+    };
+    let generated = [];
+    let naturalBatch = false;
+    let naturalRows = [];
+    let naturalQuality = null;
+    let task = "natural";
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+    function pct(x) { return (100 * Number(x)).toFixed(2) + "%"; }
+    function statusClass(text) {
+      if (text === "通过" || text === "匹配" || text === "已计算" || text === "一致") return "ok";
+      if (text === "未通过" || text === "未匹配" || text === "失败" || text === "不一致") return "bad";
+      return "";
+    }
+    function propRows(rows) {
+      return rows.map(row => `<tr><td>${esc(row[0])}</td><td class="mono">${esc(row[1])}</td><td>${esc(row[2])}</td><td class="${statusClass(row[3])}">${esc(row[3])}</td></tr>`).join("");
+    }
+    function peptideProps(record, extra=[]) {
+      if (!record) return propRows([["解码", "失败", "", "失败"]]);
+      const p = record.properties || {};
+      const s = record.structure || {};
+      const pred = record.predictions || {};
+      const show = (value) => (value === null || value === undefined || value === "") ? "—" : value;
+      const state = (value) => (value === null || value === undefined || value === "") ? "未计算" : "已计算";
+      const classShow = (prob, label, pos, neg) => {
+        if (prob === null || prob === undefined || prob === "") return "—";
+        const name = label === 1 ? pos : neg;
+        return `${Number(prob).toFixed(3)} / ${name}`;
+      };
+      return propRows([
+        ["长度", p.length, "aa", "已计算"],
+        ["净电荷", p.net_charge, "", "已计算"],
+        ["GRAVY", p.gravy, "", "已计算"],
+        ["疏水比例", p.hydrophobic_fraction, "", "已计算"],
+        ["疏水力矩", show(pred.hydrophobic_moment), "", state(pred.hydrophobic_moment)],
+        ["Boman 指数", show(pred.boman_index), "", state(pred.boman_index)],
+        ["脂肪指数", show(pred.aliphatic_index), "", state(pred.aliphatic_index)],
+        ["抗菌活性", classShow(pred.antimicrobial_prob, pred.antimicrobial_label, "抗菌肽", "非抗菌肽"), "概率", state(pred.antimicrobial_prob)],
+        ["溶血性", classShow(pred.hemolysis_prob, pred.hemolysis_label, "溶血", "非溶血"), "概率", state(pred.hemolysis_prob)],
+        ["细胞毒性", classShow(pred.cytotoxicity_prob, pred.cytotoxicity_label, "有毒性", "无毒性"), "概率", state(pred.cytotoxicity_prob)],
+        ["溶解性", classShow(pred.solubility_prob, pred.solubility_label, "可溶", "难溶"), "概率", state(pred.solubility_prob)],
+        ["稳定性", show(pred.stability_half_life_hours), "半衰期 h", state(pred.stability_half_life_hours)],
+        ["大肠杆菌 MIC", show(pred.mic_log10), "log10 μM", state(pred.mic_log10)],
+        ["HC50", show(pred.hc50_log10), "log10 μM", state(pred.hc50_log10)],
+        ["分子式", s.formula || "—", "", s.formula ? "已计算" : "未通过"],
+        ["精确质量", s.exact_mass || "—", "Da", s.exact_mass ? "已计算" : "未通过"],
+        ["SMILES", s.smiles || "—", "", s.smiles ? "已计算" : "未通过"],
+        ["RDKit sanitize", s.sanitize_ok ? "通过" : "未通过", "", s.sanitize_ok ? "通过" : "未通过"],
+        ...extra
+      ]);
+    }
+    function showStructure(target, record) {
+      const box = document.getElementById(target);
+      const svg = record && record.structure && record.structure.svg;
+      box.innerHTML = svg || "<p class='hint'>没有可通过 sanitize 的结构图。</p>";
+    }
+    function currentCondition(prefix) {
+      const ids = prefix === "follow"
+        ? { c: "follow-c", d: "follow-d", n: "follow-n" }
+        : { c: "c-amidation", d: "has-d", n: "n-term" };
+      return {
+        c_amidation: document.getElementById(ids.c).value === "1",
+        has_d: document.getElementById(ids.d).value === "1",
+        n_term: document.getElementById(ids.n).value
+      };
+    }
+    function hasModification(condition) {
+      return condition.c_amidation || condition.has_d || condition.n_term !== "NONE";
+    }
+    function selectGenerated(index) {
+      document.querySelectorAll("#gen-rows tr").forEach((row, i) => row.classList.toggle("selected", i === index));
+      const item = generated[index];
+      const extra = naturalBatch ? [] : [
+        ["条件匹配", item && item.condition_match ? "匹配" : "未匹配", "", item && item.condition_match ? "匹配" : "未匹配"]
+      ];
+      document.getElementById("gen-props").innerHTML = peptideProps(item && item.generated, extra);
+      showStructure("gen-svg", item && item.generated);
+    }
+    function syncFollowMod() {
+      document.getElementById("follow-mod").classList.toggle("show", task === "natural" && naturalBatch);
+    }
+    function renderRows(result) {
+      naturalBatch = Boolean(result.quality);
+      syncFollowMod();
+      document.getElementById("gen-head").innerHTML = naturalBatch
+        ? "<tr><th>选择</th><th>天然肽</th><th>模板</th><th>RDKit</th></tr>"
+        : "<tr><th>来源</th><th>生成序列</th><th>条件</th><th>模板</th><th>RDKit</th></tr>";
+      document.getElementById("gen-rows").innerHTML = generated.map((row, index) => {
+        const g = row.generated;
+        if (naturalBatch) {
+          return `<tr class="pick" data-index="${index}">
+            <td><input class="nat-pick" type="checkbox" data-index="${index}" ${index === 0 ? "checked" : ""}></td>
+            <td class="mono">${g ? esc(g.display) : "解码失败"}</td>
+            <td class="${row.template_ok ? "ok" : "bad"}">${row.template_ok ? "合法" : "失败"}</td>
+            <td class="${g && g.structure.sanitize_ok ? "ok" : "bad"}">${g && g.structure.sanitize_ok ? "通过" : "未通过"}</td>
+          </tr>`;
+        }
+        return `<tr class="pick" data-index="${index}">
+          <td class="mono">${esc(row.source.display)}</td>
+          <td class="mono">${g ? esc(g.display) : "解码失败"}</td>
+          <td class="${row.condition_match ? "ok" : "bad"}">${row.condition_match ? "匹配" : "未匹配"}</td>
+          <td class="${row.template_ok ? "ok" : "bad"}">${row.template_ok ? "合法" : "失败"}</td>
+          <td class="${g && g.structure.sanitize_ok ? "ok" : "bad"}">${g && g.structure.sanitize_ok ? "通过" : "未通过"}</td>
+        </tr>`;
+      }).join("");
+      document.querySelectorAll("#gen-rows tr").forEach(row => {
+        row.addEventListener("click", event => {
+          if (event.target.classList.contains("nat-pick")) return;
+          selectGenerated(Number(row.dataset.index));
+        });
+      });
+    }
+    function selectedNaturalSequences() {
+      const rows = naturalBatch ? generated : naturalRows;
+      return [...document.querySelectorAll(".nat-pick:checked")].map(box => {
+        const item = rows[Number(box.dataset.index)];
+        return item && item.generated ? item.generated.sequence : "";
+      }).filter(Boolean);
+    }
+    function showNaturalBatch() {
+      generated = naturalRows;
+      showQuality(naturalQuality);
+      const status = document.getElementById("gen-status");
+      status.textContent = naturalQuality
+        ? `本批 ${generated.length} 条天然肽：有效性 ${pct(naturalQuality.validity)}，唯一性 ${pct(naturalQuality.uniqueness)}，新颖性 ${pct(naturalQuality.novelty)}`
+        : "";
+      renderRows({ quality: naturalQuality, samples: generated });
+      if (generated.length) selectGenerated(0);
+    }
+
+    document.querySelectorAll("nav.tabs button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.tab).classList.add("active");
+      });
+    });
+
+    function showQuality(quality) {
+      const box = document.getElementById("gen-quality");
+      if (!quality) {
+        box.classList.remove("show");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.add("show");
+      box.innerHTML = [
+        ["有效性", pct(quality.validity)],
+        ["唯一性", pct(quality.uniqueness)],
+        ["新颖性", pct(quality.novelty)],
+        ["多样性", quality.diversity === null || quality.diversity === undefined ? "—" : Number(quality.diversity).toFixed(3)]
+      ].map(([label, value]) => `<div class="metric"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join("");
+    }
+    function syncTask() {
+      document.querySelectorAll(".task-switch button").forEach(button => {
+        button.classList.toggle("active", button.dataset.task === task);
+      });
+      const modifiedSource = document.getElementById("modified-source").value;
+      document.getElementById("natural-fields").classList.toggle("hidden", task !== "natural");
+      document.getElementById("modified-fields").classList.toggle("hidden", task !== "modified");
+      document.getElementById("scratch-fields").classList.toggle("hidden", task !== "modified" || modifiedSource !== "scratch");
+      document.getElementById("input-fields").classList.toggle("hidden", task !== "modified" || modifiedSource !== "input");
+      document.getElementById("modify-fields").classList.toggle("hidden", task !== "modified");
+      document.getElementById("gen-run").textContent = taskCopy[task].button;
+      document.getElementById("task-hint").textContent = taskCopy[task].hint;
+      syncFollowMod();
+    }
+    document.querySelectorAll(".task-switch button").forEach(button => {
+      button.addEventListener("click", () => {
+        task = button.dataset.task;
+        syncTask();
+      });
+    });
+    document.getElementById("modified-source").addEventListener("change", syncTask);
+    syncTask();
+    function bindExample(selectId, cId, dId, nId) {
+      document.getElementById(selectId).addEventListener("change", event => {
+        const item = examples[event.target.value];
+        document.getElementById(cId).value = item.c;
+        document.getElementById(dId).value = item.d;
+        document.getElementById(nId).value = item.n;
+      });
+    }
+    bindExample("gen-example", "c-amidation", "has-d", "n-term");
+    bindExample("follow-example", "follow-c", "follow-d", "follow-n");
+    document.getElementById("gen-clear").addEventListener("click", () => {
+      generated = [];
+      naturalBatch = false;
+      naturalRows = [];
+      naturalQuality = null;
+      document.getElementById("gen-rows").innerHTML = "";
+      document.getElementById("gen-head").innerHTML = "<tr><th>选择</th><th>天然肽</th><th>模板</th><th>RDKit</th></tr>";
+      syncFollowMod();
+      document.getElementById("gen-props").innerHTML = "";
+      document.getElementById("gen-svg").innerHTML = "<p class='hint'>生成后点击表格中的一行。</p>";
+      document.getElementById("gen-status").textContent = "";
+      showQuality(null);
+    });
+    async function postGenerate(payload) {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "生成失败");
+      return result;
+    }
+    function showGenerateResult(result) {
+      generated = result.samples;
+      if (result.quality) {
+        naturalRows = result.samples;
+        naturalQuality = result.quality;
+      }
+      showQuality(result.quality || null);
+      document.getElementById("gen-status").textContent = result.quality
+        ? `本批 ${result.n} 条天然肽：有效性 ${pct(result.quality.validity)}，唯一性 ${pct(result.quality.uniqueness)}，新颖性 ${pct(result.quality.novelty)}`
+        : `本批 ${result.n} 条：条件匹配 ${pct(result.condition_exact)}，模板合法 ${pct(result.template_accept)}`;
+      renderRows(result);
+      if (generated.length) selectGenerated(0);
+    }
+    document.getElementById("gen-run").addEventListener("click", async () => {
+      const status = document.getElementById("gen-status");
+      try {
+        if (task === "natural") {
+          const lengthValue = document.getElementById("length").value;
+          status.textContent = "正在从噪声生成天然肽，并做性质预测…";
+          const result = await postGenerate({
+            count: Number(document.getElementById("count").value),
+            length: lengthValue !== "" ? Number(lengthValue) : null,
+            source_mode: "noise",
+            sequences: [],
+            condition: { c_amidation: false, has_d: false, n_term: "NONE" }
+          });
+          showGenerateResult(result);
+          return;
+        }
+        const condition = currentCondition("gen");
+        if (!hasModification(condition)) {
+          status.textContent = "请先选择一种修饰条件";
+          return;
+        }
+        if (document.getElementById("modified-source").value === "input") {
+          const sequences = document.getElementById("source-seq").value.split("\n").map(line => line.trim()).filter(Boolean);
+          if (!sequences.length) {
+            status.textContent = "请输入至少一条天然肽序列";
+            return;
+          }
+          status.textContent = "正在按条件生成修饰肽，并做性质预测…";
+          const result = await postGenerate({
+            count: Number(document.getElementById("input-count").value),
+            source_mode: "input",
+            sequences,
+            condition
+          });
+          showGenerateResult(result);
+          return;
+        }
+        const lengthValue = document.getElementById("sync-length").value;
+        status.textContent = "正在生成天然肽并按条件修饰，并做性质预测…";
+        const result = await postGenerate({
+          count: Number(document.getElementById("sync-count").value),
+          length: lengthValue !== "" ? Number(lengthValue) : null,
+          source_mode: "noise",
+          sequences: [],
+          condition
+        });
+        showGenerateResult(result);
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    document.getElementById("mod-selected").addEventListener("click", async () => {
+      const status = document.getElementById("gen-status");
+      if (!naturalBatch) {
+        status.textContent = "请先返回天然肽结果，再勾选要修饰的序列";
+        return;
+      }
+      const sequences = selectedNaturalSequences();
+      if (!sequences.length) {
+        status.textContent = "请先勾选至少一条天然肽";
+        return;
+      }
+      const condition = currentCondition("follow");
+      if (!hasModification(condition)) {
+        status.textContent = "请先选择一种修饰条件，再修饰选中的天然肽";
+        return;
+      }
+      status.textContent = "正在修饰选中的天然肽，并做性质预测…";
+      try {
+        const result = await postGenerate({
+          count: 1,
+          source_mode: "input",
+          sequences,
+          condition
+        });
+        generated = result.samples;
+        showQuality(null);
+        status.textContent = `本批 ${result.n} 条：条件匹配 ${pct(result.condition_exact)}，模板合法 ${pct(result.template_accept)}`;
+        renderRows(result);
+        if (generated.length) selectGenerated(0);
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    document.getElementById("eval-example").addEventListener("change", event => {
+      if (event.target.value === "kwr") {
+        document.getElementById("eval-seq").value = "KWR";
+        document.getElementById("eval-d").value = "1";
+        document.getElementById("eval-n").value = "ACETYLATION";
+        document.getElementById("eval-c").value = "1";
+      } else {
+        document.getElementById("eval-seq").value = "AAA";
+        document.getElementById("eval-d").value = "";
+        document.getElementById("eval-n").value = "NONE";
+        document.getElementById("eval-c").value = "0";
+      }
+    });
+    document.getElementById("eval-run").addEventListener("click", async () => {
+      const status = document.getElementById("eval-status");
+      status.textContent = "正在编码、重建，并做性质预测…";
+      const sites = document.getElementById("eval-d").value.split(",").map(x => x.trim()).filter(Boolean).map(Number);
+      const response = await fetch("/api/reconstruct", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          sequence: document.getElementById("eval-seq").value,
+          d_sites: sites,
+          n_term: document.getElementById("eval-n").value,
+          c_amidation: document.getElementById("eval-c").value === "1"
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        status.textContent = result.error || "校验失败";
+        return;
+      }
+      status.textContent = result.exact ? "重建与输入完全一致。" : "重建与输入不一致。";
+      const record = result.reconstruction || result.input;
+      document.getElementById("eval-props").innerHTML = peptideProps(record, [
+        ["重建", result.reconstruction ? result.reconstruction.display : "失败", "", result.exact ? "一致" : "不一致"]
+      ]);
+      showStructure("eval-svg", result.input);
+    });
+  </script>
+</body>
+</html>

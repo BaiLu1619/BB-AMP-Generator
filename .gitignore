@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.ipynb_checkpoints/
+
+# Logs and local caches
+*.log
+.cache/
+.pytest_cache/
+
+# Nested vendor clones
+**/.git/
+
+# Large local checkpoints. Keep them on disk; do not upload to GitHub.
+models/ecoli_mic_sequence_finetune.pt
+models/hc50_sequence_finetune.pt
+prediction/results/**/*.pt
+prediction/results/predictor_optimization/literature/
+prediction/results/plugin_eval/
+prediction/results/classifiers/esm2_8m_embeddings.npz
+prediction/results/classifiers/data/
+
+# Optional local replay folders
+generation/replay/

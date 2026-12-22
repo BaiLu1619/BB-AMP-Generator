@@ -1,0 +1,6 @@
+{
+  "C_TERM_AMIDATION": 0,
+  "D_ISOMER": 1,
+  "N_TERM_ACETYLATION": 2,
+  "N_TERM_LIPIDATION": 3
+}

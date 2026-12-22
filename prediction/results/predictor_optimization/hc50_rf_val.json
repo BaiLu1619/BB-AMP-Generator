@@ -1,0 +1,20 @@
+{
+  "composition_rf": {
+    "val": {
+      "mae": 0.4812567047750671,
+      "rmse": 0.6169033886721774,
+      "spearman": 0.39375764181102646,
+      "n": 378
+    }
+  },
+  "retained": {
+    "composition_rf": false
+  },
+  "selected": "sequence_finetune",
+  "selected_val": {
+    "mae": 0.46623706817626953,
+    "spearman": 0.45480744919257415
+  },
+  "val_spearman_bar": 0.5,
+  "val_meets_bar": false
+}

@@ -1,0 +1,13 @@
+{
+  "cfm_match": 0.5867174280879864,
+  "cfm_accept": 0.988155668358714,
+  "cfm_usable": true,
+  "cfm_numbers_pass": true,
+  "space_was_continuous": true,
+  "prior_is_data_manifold": false,
+  "bb_in_main_method": false,
+  "generation_source": "empirical_encoding",
+  "rep_cfm_match": 0.8109137055837564,
+  "rep_cfm_accept": 0.9936548223350253,
+  "representation_match_gap": -0.22419627749576998
+}

@@ -1,0 +1,15 @@
+* text=auto
+*.py text
+*.md text
+*.json text
+*.jsonl text
+*.csv text
+*.html text
+*.sh text eol=lf
+*.pt binary
+*.pth binary
+*.pkl binary
+*.npz binary
+*.h5 binary
+*.png binary
+*.zip binary

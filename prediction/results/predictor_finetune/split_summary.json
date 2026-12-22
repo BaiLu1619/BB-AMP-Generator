@@ -1,0 +1,30 @@
+{
+  "ecoli_mic": {
+    "counts": {
+      "train": 1997,
+      "val": 388,
+      "test": 145,
+      "generation_test_holdout": 391
+    },
+    "n_clusters": {
+      "train": 147,
+      "val": 196,
+      "test": 49
+    },
+    "cluster_overlap": 0
+  },
+  "hc50": {
+    "counts": {
+      "val": 154,
+      "train": 758,
+      "test": 121,
+      "generation_test_holdout": 107
+    },
+    "n_clusters": {
+      "val": 62,
+      "train": 22,
+      "test": 30
+    },
+    "cluster_overlap": 0
+  }
+}
